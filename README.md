@@ -66,12 +66,12 @@ Last updated 2026-12-20, on 7.3.5 (build 57) with PixelOS 17.2 QPR2.
 | Modem, mobile data | Works | Both SIMs, 5G |
 | Wi-Fi | Works | WCN6750, qcacld-3.0 |
 | Speaker | Works | AW88261 on the 4-slot TDM from the ACF profile, with V/I feedback |
-| Calls, earpiece, microphones | Not checked | |
+| Calls, earpiece, microphones | Works | |
 | Camera | Works | All four sensors probe, preview runs |
 | Bluetooth | Works | WCN6750, A2DP offload |
 | Fingerprint | Works | Goodix, enrolled prints kept |
 | Sensors | Works | 50 sensors |
-| Charging | Partial | USB charging works, fast charging not checked |
+| Charging | Works | |
 | Vibration, IR | Works | AW8697, `lirc0` |
 | NFC | Off | The IN variant has no NFC controller |
 
