@@ -40,7 +40,7 @@ The output is `$R/out-dt/yupik.dtb` and `redwood-overlay.dtbo`.
 
 ## Status
 
-Last updated 2026-12-20, on 7.3.5 (build 55) with PixelOS 17.2 QPR2.
+Last updated 2026-12-20, on 7.3.5 (build 57) with PixelOS 17.2 QPR2.
 
 ### Kernel and core
 
@@ -65,12 +65,15 @@ Last updated 2026-12-20, on 7.3.5 (build 55) with PixelOS 17.2 QPR2.
 | Touch | Works | Goodix Berlin-D with double tap to wake |
 | Modem, mobile data | Works | Both SIMs, 5G |
 | Wi-Fi | Works | WCN6750, qcacld-3.0 |
-| Audio and calls | Not checked | |
-| Camera | Not checked | |
-| Bluetooth | Not checked | |
-| Fingerprint | Not checked | |
-| Sensors | Not checked | |
-| Charging | Not checked | |
+| Speaker | Works | AW88261 on the 4-slot TDM from the ACF profile, with V/I feedback |
+| Calls, earpiece, microphones | Not checked | |
+| Camera | Works | All four sensors probe, preview runs |
+| Bluetooth | Works | WCN6750, A2DP offload |
+| Fingerprint | Works | Goodix, enrolled prints kept |
+| Sensors | Works | 50 sensors |
+| Charging | Partial | USB charging works, fast charging not checked |
+| Vibration, IR | Works | AW8697, `lirc0` |
+| NFC | Off | The IN variant has no NFC controller |
 
 ### Android
 
@@ -91,6 +94,8 @@ Last updated 2026-12-20, on 7.3.5 (build 55) with PixelOS 17.2 QPR2.
 | `su` returns permission denied | arm64 7.3 passes the first syscall argument in `orig_x0` | KernelSU fix from upstream |
 | Freeze while pushing RT tasks | CASS dereferenced a NULL `exec_ctx` | Fall back to `sched_ctx` |
 | Double tap to wake does nothing | No blank event on screen off: DPMS check read the new CRTC state | Read the old state |
+| Speaker crackles as the volume goes up | 7.x aw88261 replaced the profile's TDM slots with I2S defaults, cutting the V/I feedback, and dropped the profile volume | Keep the profile's format and volume |
+| Menu was the cpuidle governor | menu outranks teo when both are built | Build TEO only |
 
 ## Testing safely
 
