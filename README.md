@@ -40,17 +40,17 @@ The output is `$R/out-dt/yupik.dtb` and `redwood-overlay.dtbo`.
 
 ## Status
 
-Last updated 2026-12-20, on 7.3.5 (build 57) with PixelOS 17.2 QPR2.
+Last updated 2026-12-20, on 7.3.5 (build 69) with PixelOS 17.2 QPR2.
 
 ### Kernel and core
 
 | Item | State | Notes |
 |---|---|---|
-| Boot | Works | 282 modules, all load |
+| Boot | Works | 281 modules, all load, no deferred probes |
 | UFS storage | Works | Fast SMMU allocator fixed for 7.x |
 | Rust | Works | ashmem and the Rust Binder |
 | Root | Works | KernelSU-Next v3.4.2 built in, SUSFS v2.4.0 |
-| Scheduler | Works | WALT disabled: EAS, schedutil, CASS |
+| Scheduler | Works | WALT disabled: EAS, schedutil, CASS, PELT 16 ms half-life |
 | cpuidle | Works | TEO |
 | Stability | Partial | Freezes on early builds. A matching CASS crash is fixed in build 55, longer runs pending |
 | Deep sleep | Not checked | |
@@ -67,6 +67,7 @@ Last updated 2026-12-20, on 7.3.5 (build 57) with PixelOS 17.2 QPR2.
 | Wi-Fi | Works | WCN6750, qcacld-3.0 |
 | Speaker | Works | AW88261 on the 4-slot TDM from the ACF profile, with V/I feedback |
 | Calls, earpiece, microphones | Works | |
+| Headphones | Works | 3.5 mm and USB-C, calls through USB audio offload |
 | Camera | Works | All four sensors probe, preview runs |
 | Bluetooth | Works | WCN6750, A2DP offload |
 | Fingerprint | Works | Goodix, enrolled prints kept |
@@ -96,6 +97,10 @@ Last updated 2026-12-20, on 7.3.5 (build 57) with PixelOS 17.2 QPR2.
 | Double tap to wake does nothing | No blank event on screen off: DPMS check read the new CRTC state | Read the old state |
 | Speaker crackles as the volume goes up | 7.x aw88261 replaced the profile's TDM slots with I2S defaults, cutting the V/I feedback, and dropped the profile volume | Keep the profile's format and volume |
 | Menu was the cpuidle governor | menu outranks teo when both are built | Build TEO only |
+| Calls hang on a USB-C headset | The ADSP routes call audio through the USB audio offload service, which was not built | Service built and adapted to 7.3 |
+| Oops in the USB audio endpoint after hanging up | The offload path freed the endpoint while the USB HAL still had the PCM open | Leave it to the HAL while it is open |
+| No earpiece audio on some calls | The amp start ran before the I2S clock was up and gave up | Start the amps from a worker that retries |
+| Deprecated workqueue warning at boot | 7.x deprecates `system_wq` and `system_unbound_wq` | Every built caller moved to the new queues |
 
 ## Testing safely
 
