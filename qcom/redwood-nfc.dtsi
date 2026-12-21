@@ -13,10 +13,10 @@
 	nq@28 {
 		compatible = "qcom,sn-nci";
 		reg = <0x28>;
-		qcom,sn-irq = <&tlmm 41 0x00>;
-		qcom,sn-ven = <&tlmm 38 0x00>;
-		qcom,sn-firm = <&tlmm 40 0x00>;
-		qcom,sn-clkreq = <&tlmm 39 0x00>;
+		qcom,sn-irq-gpios = <&tlmm 41 0x00>;
+		qcom,sn-ven-gpios = <&tlmm 38 0x00>;
+		qcom,sn-firm-gpios = <&tlmm 40 0x00>;
+		qcom,sn-clkreq-gpios = <&tlmm 39 0x00>;
 		qcom,sn-vdd-1p8-supply = <&L18B>;
 		qcom,sn-vdd-1p8-voltage = <1800000 1800000>;
 		qcom,sn-vdd-1p8-current = <157000>;
