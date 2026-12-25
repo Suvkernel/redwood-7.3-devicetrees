@@ -19,8 +19,8 @@ The 7.3 kernel uses the same devicetrees as 6.18, unchanged. The dtb in
 
 | Repository | Contents |
 |---|---|
-| [redwood-7.3-kernel](https://github.com/Suvkernel/redwood-7.3-kernel) | The kernel: ACK `android18-7.3` + `-lts` (7.3.5) with Qualcomm's lahaina/yupik platform |
-| [redwood-7.3-modules](https://github.com/Suvkernel/redwood-7.3-modules) | Vendor and redwood modules, build scripts |
+| [redwood-7.3-kernel](https://github.com/xiaomi-sm7325-devs/redwood-7.3-kernel) | The kernel: ACK `android18-7.3` + `-lts` (7.3.5) with Qualcomm's lahaina/yupik platform |
+| [redwood-7.3-modules](https://github.com/xiaomi-sm7325-devs/redwood-7.3-modules) | Vendor and redwood modules, build scripts |
 | **redwood-7.3-devicetrees** (this one) | dtb, dtbo and the status below |
 
 ## Building
